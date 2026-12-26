@@ -1,5 +1,4 @@
-# LightQuestAR-game-2026
-
+ََ
 name: Build LightQuestAR APK
 
 on:
@@ -19,20 +18,16 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Extract project
+      - name: Extract project ZIP
         run: |
-          mkdir project
           unzip -o LightQuestAR_Files_Extracted.zip -d project
-
-      - name: Find Android project
-        run: |
-          find project -type f -name gradlew
+          find project -name gradlew -type f
 
       - name: Build APK
         run: |
-          GRADLEW=$(find project -type f -name gradlew | head -n 1)
+          GRADLEW=$(find project -name gradlew -type f | head -n 1)
           if [ -z "$GRADLEW" ]; then
-            echo "ERROR: No Android Gradle project found"
+            echo "ERROR: gradlew not found"
             exit 1
           fi
           cd "$(dirname "$GRADLEW")"
