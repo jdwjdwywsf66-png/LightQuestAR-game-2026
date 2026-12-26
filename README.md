@@ -1,4 +1,4 @@
-ََ
+
 name: Build LightQuestAR APK
 
 on:
